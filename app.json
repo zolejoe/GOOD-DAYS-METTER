@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/index",
+    "pages/choose/choose",
+    "pages/detail/detail",
+    "pages/reference/reference"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "吉日看板",
+    "navigationBarTextStyle": "black"
+  },
+  "cloud": true,
+  "sitemapLocation": "sitemap.json"
+}

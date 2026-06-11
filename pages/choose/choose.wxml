@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="form-item">
+    <text>男方生日</text>
+    <picker mode="date" value="{{boyDate}}" bindchange="onBoyDateChange">
+      <view class="picker">{{boyDate || '请选择'}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text>女方生日</text>
+    <picker mode="date" value="{{girlDate}}" bindchange="onGirlDateChange">
+      <view class="picker">{{girlDate || '请选择'}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text>事件类型</text>
+    <picker range="{{eventTypes}}" value="{{eventIndex}}" bindchange="onEventChange">
+      <view class="picker">{{eventTypes[eventIndex]}}</view>
+    </picker>
+  </view>
+  <view class="form-item">
+    <text>时间范围</text>
+    <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+      <view class="picker">{{startDate || '开始日期'}}</view>
+    </picker>
+    <text>至</text>
+    <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+      <view class="picker">{{endDate || '结束日期'}}</view>
+    </picker>
+  </view>
+  <button class="submit-btn" bindtap="submit">让AI推算吉日</button>
+  <text class="hint">* 采用传统二十八宿+黄历规则引擎，无需联网AI</text>
+</view>

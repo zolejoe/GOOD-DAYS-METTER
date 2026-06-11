@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="detail-card" style="background-image: url({{blurBg}});">
+    <text class="solar">{{detail.solar}}</text>
+    <text class="lunar">{{detail.lunar}} · {{detail.ganzhi}}</text>
+    <view class="score-ring">
+      <canvas type="2d" id="detailRing" style="width:160rpx;height:160rpx;"></canvas>
+      <text class="score-num">{{detail.score}}</text>
+    </view>
+    <text class="reason">{{detail.reason}}</text>
+    <view class="yi-ji">
+      <text>宜：{{detail.yi}}</text>
+      <text>忌：{{detail.ji}}</text>
+    </view>
+    <view class="xiu-info">
+      <text>值日星宿：{{detail.xiu}} {{detail.xiuLucky ? '(吉)' : '(凶)'}}</text>
+    </view>
+    <text class="week-info">星期{{detail.weekDay}} · {{detail.weekXiu}}</text>
+  </view>
+  
+  <button class="share-btn" bindtap="shareCard">生成吉日卡分享</button>
+  
+  <view class="nav-buttons">
+    <view class="nav-btn nav-prev" bindtap="goPrev">◀ 前一天</view>
+    <view class="back-btn" bindtap="goBack">返回看板</view>
+    <view class="nav-btn nav-next" bindtap="goNext">后一天 ▶</view>
+  </view>
+</view>
+
+<canvas type="2d" id="shareCanvas" style="position:fixed;top:0;left:0;width:750px;height:1334px;opacity:0;pointer-events:none;"></canvas>

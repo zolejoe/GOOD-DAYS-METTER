@@ -1,0 +1,44 @@
+.container { padding: 40rpx; text-align: center; }
+.detail-card {
+  background-size: cover;
+  border-radius: 32rpx;
+  padding: 50rpx 30rpx;
+  background-color: rgba(255,255,255,0.08);
+  border: 1rpx solid rgba(255,255,255,0.1);
+}
+.solar { font-size: 56rpx; font-weight: 700; }
+.lunar { font-size: 30rpx; color: #8E8E93; margin-top: 10rpx; }
+.score-ring {
+  position: relative; width: 160rpx; height: 160rpx; margin: 30rpx auto;
+}
+.score-num {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%); font-size: 60rpx; font-weight: 700; color: #30D158;
+}
+.reason { font-size: 30rpx; color: #FFD700; margin: 20rpx 0; }
+.yi-ji { margin: 15rpx 0; font-size: 28rpx; }
+.yi-ji text:first-child { color: #30D158; }
+.yi-ji text:last-child { color: #FF453A; }
+.xiu-info { font-size: 28rpx; color: #FFD700; margin-top: 15rpx; }
+.week-info { font-size: 24rpx; color: #8E8E93; margin-top: 10rpx; }
+
+.share-btn {
+  background: #0A84FF; color: white; border-radius: 20rpx; margin-top: 40rpx;
+}
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30rpx;
+}
+.nav-btn {
+  padding: 16rpx 24rpx;
+  border-radius: 16rpx;
+  background: rgba(255,255,255,0.08);
+  font-size: 26rpx;
+  color: #0A84FF;
+}
+.nav-btn:active {
+  background: rgba(255,255,255,0.15);
+}
+.back-btn { margin-top: 0; color: #0A84FF; font-size: 26rpx; }

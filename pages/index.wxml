@@ -1,0 +1,85 @@
+<view class="container">
+  <!-- 选中日期详情卡片（顶部） -->
+  <view class="hero-card">
+    <view class="hero-date">
+      <text class="solar-date">{{selectedDay.solar}}</text>
+      <text class="lunar-date">{{selectedDay.lunar}} · {{selectedDay.ganzhi}}</text>
+    </view>
+    <view class="hero-mid">
+      <view class="hero-yi-ji">
+        <text class="yi">宜  {{selectedDay.yi}}</text>
+        <text class="ji">忌  {{selectedDay.ji}}</text>
+      </view>
+      <view class="hero-score-wrap">
+        <canvas class="score-ring" type="2d" id="scoreRing" style="width:88rpx;height:88rpx;"></canvas>
+        <text class="score-num">{{selectedDay.score}}</text>
+      </view>
+    </view>
+    <view class="hero-xiu">星宿：{{selectedDay.xiu}} {{selectedDay.xiuLucky ? '吉' : '凶'}}</view>
+    <view class="hero-reason">{{selectedDay.reason}}</view>
+    <view class="hero-action" bindtap="goDetail">详情 ›</view>
+  </view>
+
+  <!-- ========== 月历日历 ========== -->
+  <view class="calendar-card">
+    <view class="cal-header">
+      <view class="cal-nav" bindtap="prevMonth">◀</view>
+      <text class="cal-title">{{calendarYear}}年 {{calendarMonth}}月</text>
+      <view class="cal-nav" bindtap="nextMonth">▶</view>
+    </view>
+    <view class="cal-weekdays">
+      <text class="cal-wd" wx:for="{{weekDays}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="cal-grid">
+      <view wx:for="{{calendarWeeks}}" wx:for-item="week" wx:key="index" style="display:flex;">
+        <view 
+          class="cal-cell {{cell.month !== 'curr' ? 'cal-dim' : ''}}" 
+          wx:for="{{week}}" wx:for-item="cell" wx:key="dateStr"
+        >
+          <view 
+            class="cal-day {{cell.isToday ? 'cal-today' : ''}} {{cell.isSelected ? 'cal-selected' : ''}} {{cell.score >= 80 ? 'cal-high' : cell.score >= 60 ? 'cal-mid' : cell.score !== null ? 'cal-low' : ''}}" 
+            data-date="{{cell.dateStr}}"
+            bindtap="onCalendarDayTap"
+          >
+            <text class="cal-num">{{cell.day}}</text>
+            <text class="cal-score" wx:if="{{cell.score !== null}}">{{cell.score}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ========== 得分走势图 ========== -->
+  <view class="chart-card">
+    <view class="chart-title">{{calendarYear}}年{{calendarMonth}}月评分走势</view>
+    <view class="chart-wrap" bindtap="onTrendTap">
+      <canvas type="2d" id="trendChart" style="width:100%;height:180rpx;"></canvas>
+    </view>
+  </view>
+
+  <!-- ========== 事件筛选 ========== -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab==='all'?'active':''}}" bindtap="switchTab" data-key="all">全部</view>
+    <view class="tab-item {{activeTab==='meet'?'active':''}}" bindtap="switchTab" data-key="meet">见家长</view>
+    <view class="tab-item {{activeTab==='engage'?'active':''}}" bindtap="switchTab" data-key="engage">订婚</view>
+    <view class="tab-item {{activeTab==='marry'?'active':''}}" bindtap="switchTab" data-key="marry">结婚</view>
+  </view>
+
+  <!-- 推荐吉日列表 -->
+  <view class="date-list">
+    <view class="list-item" wx:for="{{filteredDates}}" wx:key="date" bindtap="onListTap" data-date="{{item.date}}">
+      <view class="item-left">
+        <text class="item-date">{{item.date}}</text>
+        <text class="item-lunar">{{item.lunar}}</text>
+      </view>
+      <view class="item-score">
+        <progress percent="{{item.score}}" stroke-width="6" activeColor="#30D158" backgroundColor="#3A3A3C"/>
+        <text>{{item.score}}分</text>
+      </view>
+      <text class="item-reason">{{item.reason}}</text>
+    </view>
+  </view>
+  
+  <!-- 跳转星宿参考页 -->
+  <view class="link-reference" bindtap="goReference">📖 查看二十八宿星期歌诀</view>
+</view>

@@ -1,0 +1,19 @@
+<view class="container">
+  <view class="title">二十八宿吉凶表</view>
+  <view class="xiu-grid">
+    <view class="xiu-item" wx:for="{{xiuList}}" wx:key="name">
+      <text class="xiu-name">{{item.name}}</text>
+      <text class="xiu-lucky {{item.lucky ? 'luck' : 'unluck'}}">{{item.lucky ? '吉' : '凶'}}</text>
+      <text class="xiu-marry">{{item.marry ? '宜嫁娶' : '忌嫁娶'}}</text>
+    </view>
+  </view>
+  
+  <view class="title" style="margin-top:50rpx;">星期歌诀</view>
+  <view class="week-list">
+    <view class="week-item" wx:for="{{weekSong}}" wx:key="week">
+      <text>星期{{item.week}}：</text>
+      <text>{{item.xiu}} ({{item.lucky ? '吉' : '凶'}})</text>
+      <text class="week-desc">{{item.desc}}</text>
+    </view>
+  </view>
+</view>

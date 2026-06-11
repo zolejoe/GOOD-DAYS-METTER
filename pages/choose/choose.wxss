@@ -1,0 +1,30 @@
+.container { padding: 30rpx; }
+.form-item {
+  margin-bottom: 30rpx;
+}
+.form-item text {
+  display: block;
+  font-size: 28rpx;
+  color: #8E8E93;
+  margin-bottom: 10rpx;
+}
+.picker {
+  background: rgba(255,255,255,0.08);
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 30rpx;
+  color: #FFFFFF;
+}
+.submit-btn {
+  background: #0A84FF;
+  color: white;
+  border-radius: 20rpx;
+  margin-top: 40rpx;
+}
+.hint {
+  display: block;
+  text-align: center;
+  font-size: 24rpx;
+  color: #8E8E93;
+  margin-top: 20rpx;
+}
